@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <label for="">Columns</label>
+    <input type="number" id="valOne" placeholder="Enter the numbers columns">
+    <label for="">Rows</label>
+    <input type="number" id="valTwo" placeholder="Enter the numbers rows">
+    <label for="">Evaluator</label>
+    <select name="" id="operator">
+        <option value="multiply">Multiply</option>
+        <option value="addition">Addition</option>
+        <option value="subtraction">Subtraction</option>
+        <option value="division">Division</option>
+    </select>
+    <button onclick="dloop()">make me a table</button>
+    <div id="show"></div>
+</body>
+<script>
+    function dloop() {
+        let valOne = Number(document.getElementById('valOne').value);
+        let valTwo = Number(document.getElementById('valTwo').value);
+        let operation = document.getElementById('operator').value;
+        let show = document.getElementById('show');
+        let html = '';
+        for (i = 1; i <= valOne; i++) {
+            html += "<div>"
+            for (j = 1; j <= valTwo; j++) {
+                let result;
+                let symbol
+                if (operation === 'multiply') {
+                    result = i * j;
+                    symbol = '*'
+
+                } else if (operation === 'addition') {
+                    result = i + j;
+                    symbol = '+'
+
+
+                } else if (operation === 'subtraction') {
+                    result = i - j;
+                    symbol = '-'
+
+
+                } else if (operation === 'division') {
+                    result = i / j;
+                    symbol = '/'
+
+                }
+                else {
+                    result = '';
+                    symbol = '';
+
+                }
+                html += `<span>    ${i} ${symbol}     ${j} =    ${result}</span>`; 
+            }
+            html += '</div>';
+        }
+        show.innerHTML = html;
+    }
+</script>
+
+</html>

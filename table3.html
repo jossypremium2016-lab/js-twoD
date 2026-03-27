@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2Dloop tabl</title>
+    <style>
+        /* * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        .loop {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px;
+        }
+
+        input {
+            width: 200px;
+            height: 50px;
+        }
+
+        .eval {
+            margin-top: 10px;
+            margin-right: 50px;
+        } */
+    </style>
+</head>
+
+<body>
+     
+            <label for="">Columns</label>
+            <input type="number" id="valOne" placeholder="Enter the numbers columns">
+            <label for="">Rows</label>
+            <input type="number" id="valTwo" placeholder="Enter the numbers rows">
+            <label for="">Evaluator</label>
+            <select name="" id="operator">
+               <option value="multiply">Multiply</option>
+        <option value="addition">Addition</option>
+        <option value="subtraction">Subtraction</option>
+        <option value="division">Division</option>
+            </select>
+        <button onclick="dloop()">make me a table</button>
+    <div id="show"></div>
+</body>
+<script>
+    function dloop() {
+        const valOne = Number(document.getElementById("valOne").value);
+        const valTwo = Number(document.getElementById("valTwo").value);
+        const operator = document.getElementById('operator').value.toLowerCase();
+        const show = document.getElementById('show');
+         let html = "";
+
+        
+        for (let i = 1; i <= valOne; i++) {
+            html += "<div>"
+            for (let j = 1; j <= valTwo; j++) {
+                let result;
+                let symbol;
+                if (operator === "multiply"){
+                     result = i * j;
+                    symbol = '*';
+                }else if (operator === "addition"){
+                    result = i + j;
+                    symbol = '+' 
+                }else if (operator === "subtraction"){
+                     result = i - j;
+                    symbol = '-';
+                }else if (operator === "division"){
+                     result = i / j;
+                    symbol = '/';
+                }
+                else {
+                     result = "";
+                    symbol = "";
+                }
+               html += `<span>    ${i} ${symbol}     ${j} =    ${result}</span>`;     
+            }
+
+            html += '</div>';
+        }
+        show.innerHTML = html;
+
+    }
+</script>
+
+</html>

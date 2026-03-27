@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="">Columns</label>
+    <input type="number" placeholder="Enter valOne" id="colume">
+    <label for="">Rows</label>
+    <input type="number" placeholder="Enter valTwo" id="row">
+    <label for="">Evaluation</label>
+    <select name="" id="operator">
+        <option value="multiply">multiply</option>
+        <option value="Addition">Addition</option>
+        <option value="substraction">substraction</option>
+        <option value="Division">Division</option>
+    </select>
+    <button onclick="dloopme()">make me a table</button>
+
+    <div id="show"></div>
+    
+
+
+</body>
+<script>
+    function dloopme(){
+        let show;
+      if (colume.value == '' && row.value == ''){
+        alert('fill in the column and row')
+      }else 
+      for (let i = 1; i<= Number(colume.value); i++){
+        for (let j = 1; j <= Number(row.value); j++){
+            if(operator == 'multiply'){
+                show = colume.value * row.value;
+            }else if (operator == 'Addition'){
+                show = Number( colume.value + row.value )
+            }else if (operator == 'substraction'){
+               show = Number( colume.value - row.value )
+            }else if (operator == 'Division'){
+                show = Number( colume.value / row.value )
+            }
+            console.log(colume.value, row.value);
+            
+            show.innerHTML += `<p>${colume.value} * ${row.value} =${colume.value * row.value}</p>`
+        }
+      }
+    }
+</script>
+
+
+</html>

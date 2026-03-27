@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <label for="">Columns</label>
+    <input type="number" placeholder="Enter valOne" id="colume">
+    <label for="">Rows</label>
+    <input type="number" placeholder="Enter valTwo" id="row">
+    <label for="">Evaluation</label>
+    <select name="" id="operator">
+        <option value="multiply">Multiply</option>
+        <option value="addition">Addition</option>
+        <option value="subtraction">Subtraction</option>
+        <option value="division">Division</option>
+    </select>
+    <button onclick="dloopme()">make me a table</button>
+
+    <div id="show"></div>
+</body>
+
+<script>
+    function dloopme() {
+        const colume = Number(document.getElementById('colume').value);
+        const rows = Number(document.getElementById('row').value);
+        const operator = document.getElementById('operator').value.toLowerCase();
+        const show = document.getElementById('show');
+        let html = "";
+
+        if (!colume || !rows || colume <= 0 || rows <= 0) {
+            alert('Please enter positive numbers for columns and rows.');
+            return;
+        }
+
+        for (let i = 1; i <= colume; i++) {
+            html += "<div>";
+            for (let j = 1; j <= rows; j++) {
+                let result;
+                let symbol;
+                if (operator === 'multiply') {
+                    result = i * j;
+                    symbol = '*';
+                } else if (operator === 'addition') {
+                    result = i + j;
+                    symbol = '+';
+                } else if (operator === 'subtraction') {
+                    result = i - j;
+                    symbol = '-';
+                } else if (operator === 'division') {
+                    result = i / j;
+                    symbol = '/';
+                } else {
+                    result = '';
+                    symbol = '';
+                }
+                html += ` <span>${j} ${symbol} ${i} = ${result}</span>`;
+            }
+            html += "</div>";
+        }
+        show.innerHTML = html;
+    }
+</script>
+
+</html>
